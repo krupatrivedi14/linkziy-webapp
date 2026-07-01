@@ -1,0 +1,288 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ==========================================================================
+   Linkziy design tokens — extracted from the approved landing page.
+   Dark-only brand: near-black base, purple/teal gradient accent,
+   Geist for UI text, Instrument Serif italic for emphasis moments.
+   ========================================================================== */
+
+:root {
+  --radius: 0.875rem;
+
+  --color-background: #0a0b10;
+  --color-foreground: #f5f5f8;
+
+  /* Opaque elevated chrome — sidebars, dialogs, dropdowns, popovers, toasts */
+  --color-surface: #111219;
+  --color-surface-2: #14151d;
+
+  --color-card: #14151d;
+  --color-card-foreground: #f5f5f8;
+  --color-popover: #15161f;
+  --color-popover-foreground: #f5f5f8;
+
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-soft: rgba(255, 255, 255, 0.07);
+  --color-input: rgba(255, 255, 255, 0.08);
+  --color-ring: #7c5cff;
+
+  --color-primary: #7c5cff;
+  --color-primary-hover: #8a6bff;
+  --color-primary-foreground: #ffffff;
+  --color-primary-light: #c3b4ff;
+  --color-primary-soft: rgba(124, 92, 255, 0.14);
+
+  --color-secondary: rgba(255, 255, 255, 0.06);
+  --color-secondary-foreground: #f5f5f8;
+  --color-secondary-hover: rgba(255, 255, 255, 0.1);
+
+  --color-muted: #15161e;
+  --color-muted-foreground: #9b9eb0;
+  --color-muted-foreground-2: #6a6d7e;
+
+  --color-accent: #36e2b4;
+  --color-accent-hover: #2ccaa0;
+  --color-accent-foreground: #0a0b10;
+  --color-accent-light: #7af0d2;
+  --color-accent-soft: rgba(54, 226, 180, 0.14);
+
+  --color-destructive: #ff5d6c;
+  --color-destructive-foreground: #ffffff;
+  --color-destructive-light: #ff8c97;
+  --color-destructive-soft: rgba(255, 93, 108, 0.12);
+
+  --color-warning: #ffb454;
+  --color-warning-soft: rgba(255, 180, 84, 0.14);
+}
+
+@theme inline {
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Instrument Serif", serif;
+
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+
+  --color-surface: var(--color-surface);
+  --color-surface-2: var(--color-surface-2);
+
+  --color-card: var(--color-card);
+  --color-card-foreground: var(--color-card-foreground);
+  --color-popover: var(--color-popover);
+  --color-popover-foreground: var(--color-popover-foreground);
+
+  --color-border: var(--color-border);
+  --color-border-soft: var(--color-border-soft);
+  --color-input: var(--color-input);
+  --color-ring: var(--color-ring);
+
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-foreground: var(--color-primary-foreground);
+  --color-primary-light: var(--color-primary-light);
+  --color-primary-soft: var(--color-primary-soft);
+
+  --color-secondary: var(--color-secondary);
+  --color-secondary-foreground: var(--color-secondary-foreground);
+  --color-secondary-hover: var(--color-secondary-hover);
+
+  --color-muted: var(--color-muted);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --color-muted-foreground-2: var(--color-muted-foreground-2);
+
+  --color-accent: var(--color-accent);
+  --color-accent-foreground: var(--color-accent-foreground);
+  --color-accent-light: var(--color-accent-light);
+  --color-accent-soft: var(--color-accent-soft);
+
+  --color-destructive: var(--color-destructive);
+  --color-destructive-foreground: var(--color-destructive-foreground);
+  --color-destructive-light: var(--color-destructive-light);
+  --color-destructive-soft: var(--color-destructive-soft);
+
+  --color-warning: var(--color-warning);
+  --color-warning-soft: var(--color-warning-soft);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
+
+  --animate-float: lkz-float 6s ease-in-out infinite;
+  --animate-float-2: lkz-float-2 7s ease-in-out infinite;
+  --animate-marquee: lkz-marquee 38s linear infinite;
+  --animate-blob: lkz-blob 22s ease-in-out infinite;
+  --animate-pulse-dot: lkz-pulse 1.2s infinite;
+  --animate-spin-slow: lkz-spin 1.4s linear infinite;
+  --animate-accordion-down: accordion-down 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-accordion-up: accordion-up 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+  body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: rgba(124, 92, 255, 0.35);
+    color: #fff;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 100px;
+    border: 2px solid var(--color-background);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Brand emphasis word: italic serif, used sparingly inside headlines */
+  .text-display {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* Translucent gradient panel — the recurring "glass card" from the landing page */
+  .glass-card {
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-border-soft, rgba(255, 255, 255, 0.07));
+    background: linear-gradient(180deg, rgba(20, 21, 29, 0.7), rgba(14, 15, 22, 0.7));
+  }
+
+  .glass-panel {
+    border-radius: var(--radius-xl);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: linear-gradient(180deg, rgba(22, 23, 33, 0.85), rgba(14, 15, 22, 0.92));
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #8a6bff, #36e2b4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gradient-brand {
+    background: linear-gradient(135deg, #8a6bff, #7c5cff);
+  }
+
+  .glow-purple {
+    box-shadow: 0 12px 36px rgba(124, 92, 255, 0.35);
+  }
+
+  .glow-accent {
+    box-shadow: 0 12px 36px rgba(54, 226, 180, 0.25);
+  }
+
+  .grid-pattern {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+}
+
+@keyframes lkz-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes lkz-float-2 {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(11px);
+  }
+}
+@keyframes lkz-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+@keyframes lkz-blob {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(6%, -4%) scale(1.08);
+  }
+  66% {
+    transform: translate(-5%, 5%) scale(0.95);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+@keyframes lkz-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+}
+@keyframes lkz-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
